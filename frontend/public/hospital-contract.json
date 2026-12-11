@@ -1,0 +1,1155 @@
+{
+  "version": 1,
+  "synthetic_only": true,
+  "operations": [
+    {
+      "id": "GET /api/v1/clinical/options",
+      "method": "GET",
+      "path": "/api/v1/clinical/options",
+      "title": "Review Options",
+      "group": "clinical",
+      "roles": [
+        "clinical_assistant"
+      ],
+      "parameters": [],
+      "body": null
+    },
+    {
+      "id": "POST /api/v1/clinical/visits/{visit_code}/review",
+      "method": "POST",
+      "path": "/api/v1/clinical/visits/{visit_code}/review",
+      "title": "Submit Review",
+      "group": "clinical",
+      "roles": [
+        "clinical_assistant"
+      ],
+      "parameters": [
+        {
+          "name": "visit_code",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Visit Code"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/ClinicalDecision"
+      }
+    },
+    {
+      "id": "POST /api/v1/clinical/visits/{visit_code}/suggest-specialty",
+      "method": "POST",
+      "path": "/api/v1/clinical/visits/{visit_code}/suggest-specialty",
+      "title": "Suggest Specialty",
+      "group": "clinical",
+      "roles": [
+        "clinical_assistant"
+      ],
+      "parameters": [
+        {
+          "name": "visit_code",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Visit Code"
+          }
+        }
+      ],
+      "body": null
+    },
+    {
+      "id": "GET /api/v1/clinical/visits/{visit_code}/summary",
+      "method": "GET",
+      "path": "/api/v1/clinical/visits/{visit_code}/summary",
+      "title": "Summary",
+      "group": "clinical",
+      "roles": [
+        "clinical_assistant"
+      ],
+      "parameters": [
+        {
+          "name": "visit_code",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Visit Code"
+          }
+        }
+      ],
+      "body": null
+    },
+    {
+      "id": "GET /api/v1/clinical/worklist",
+      "method": "GET",
+      "path": "/api/v1/clinical/worklist",
+      "title": "Review Worklist",
+      "group": "clinical",
+      "roles": [
+        "clinical_assistant"
+      ],
+      "parameters": [],
+      "body": null
+    },
+    {
+      "id": "GET /api/v1/scheduling/cases",
+      "method": "GET",
+      "path": "/api/v1/scheduling/cases",
+      "title": "Cases",
+      "group": "scheduling",
+      "roles": [
+        "clinical_assistant"
+      ],
+      "parameters": [],
+      "body": null
+    },
+    {
+      "id": "GET /api/v1/scheduling/cases/{case_id}",
+      "method": "GET",
+      "path": "/api/v1/scheduling/cases/{case_id}",
+      "title": "Case Detail",
+      "group": "scheduling",
+      "roles": [
+        "clinical_assistant",
+        "doctor"
+      ],
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Case Id"
+          }
+        }
+      ],
+      "body": null
+    },
+    {
+      "id": "POST /api/v1/scheduling/cases/{case_id}/cancel",
+      "method": "POST",
+      "path": "/api/v1/scheduling/cases/{case_id}/cancel",
+      "title": "Cancel",
+      "group": "appointment",
+      "roles": [
+        "clinical_assistant",
+        "receptionist"
+      ],
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Case Id"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/CancelRequest"
+      }
+    },
+    {
+      "id": "POST /api/v1/scheduling/cases/{case_id}/consultations",
+      "method": "POST",
+      "path": "/api/v1/scheduling/cases/{case_id}/consultations",
+      "title": "Start Consultation",
+      "group": "consultation",
+      "roles": [
+        "clinical_assistant"
+      ],
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Case Id"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/ConsultationStart"
+      }
+    },
+    {
+      "id": "POST /api/v1/scheduling/cases/{case_id}/consultations/{consultation_id}/abort",
+      "method": "POST",
+      "path": "/api/v1/scheduling/cases/{case_id}/consultations/{consultation_id}/abort",
+      "title": "Abort",
+      "group": "unclassified",
+      "roles": [],
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Case Id"
+          }
+        },
+        {
+          "name": "consultation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Consultation Id"
+          }
+        }
+      ],
+      "body": null
+    },
+    {
+      "id": "POST /api/v1/scheduling/cases/{case_id}/consultations/{consultation_id}/decision",
+      "method": "POST",
+      "path": "/api/v1/scheduling/cases/{case_id}/consultations/{consultation_id}/decision",
+      "title": "Consultation Decision",
+      "group": "consultation",
+      "roles": [
+        "doctor"
+      ],
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Case Id"
+          }
+        },
+        {
+          "name": "consultation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Consultation Id"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/ConsultationDecision"
+      }
+    },
+    {
+      "id": "POST /api/v1/scheduling/cases/{case_id}/consultations/{consultation_id}/expire",
+      "method": "POST",
+      "path": "/api/v1/scheduling/cases/{case_id}/consultations/{consultation_id}/expire",
+      "title": "Expire",
+      "group": "unclassified",
+      "roles": [
+        "clinical_assistant"
+      ],
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Case Id"
+          }
+        },
+        {
+          "name": "consultation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Consultation Id"
+          }
+        }
+      ],
+      "body": null
+    },
+    {
+      "id": "POST /api/v1/scheduling/cases/{case_id}/consultations/{consultation_id}/proposals/{proposal_id}/doctor-decision",
+      "method": "POST",
+      "path": "/api/v1/scheduling/cases/{case_id}/consultations/{consultation_id}/proposals/{proposal_id}/doctor-decision",
+      "title": "Slot Decision",
+      "group": "consultation",
+      "roles": [
+        "doctor"
+      ],
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Case Id"
+          }
+        },
+        {
+          "name": "consultation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Consultation Id"
+          }
+        },
+        {
+          "name": "proposal_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Proposal Id"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/ProposalDecision"
+      }
+    },
+    {
+      "id": "POST /api/v1/scheduling/cases/{case_id}/consultations/{consultation_id}/proposals/{proposal_id}/patient-decision",
+      "method": "POST",
+      "path": "/api/v1/scheduling/cases/{case_id}/consultations/{consultation_id}/proposals/{proposal_id}/patient-decision",
+      "title": "Patient Decision",
+      "group": "patient_confirmation",
+      "roles": [
+        "clinical_assistant"
+      ],
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Case Id"
+          }
+        },
+        {
+          "name": "consultation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Consultation Id"
+          }
+        },
+        {
+          "name": "proposal_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Proposal Id"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/PatientDecision"
+      }
+    },
+    {
+      "id": "GET /api/v1/scheduling/cases/{case_id}/doctors",
+      "method": "GET",
+      "path": "/api/v1/scheduling/cases/{case_id}/doctors",
+      "title": "Eligible Doctors",
+      "group": "scheduling",
+      "roles": [
+        "clinical_assistant"
+      ],
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Case Id"
+          }
+        }
+      ],
+      "body": null
+    },
+    {
+      "id": "GET /api/v1/scheduling/departments/{department_id}/queue",
+      "method": "GET",
+      "path": "/api/v1/scheduling/departments/{department_id}/queue",
+      "title": "Queue",
+      "group": "queue",
+      "roles": [
+        "clinical_assistant",
+        "doctor"
+      ],
+      "parameters": [
+        {
+          "name": "department_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Department Id"
+          }
+        }
+      ],
+      "body": null
+    },
+    {
+      "id": "GET /api/v1/scheduling/doctor/pending",
+      "method": "GET",
+      "path": "/api/v1/scheduling/doctor/pending",
+      "title": "Doctor Pending",
+      "group": "consultation",
+      "roles": [
+        "doctor"
+      ],
+      "parameters": [],
+      "body": null
+    },
+    {
+      "id": "GET /api/v1/scheduling/operations",
+      "method": "GET",
+      "path": "/api/v1/scheduling/operations",
+      "title": "Operations",
+      "group": "operations",
+      "roles": [
+        "admin",
+        "receptionist"
+      ],
+      "parameters": [],
+      "body": null
+    },
+    {
+      "id": "GET /api/v1/staff/intake-queue",
+      "method": "GET",
+      "path": "/api/v1/staff/intake-queue",
+      "title": "Clinical Intake Queue",
+      "group": "clinical",
+      "roles": [
+        "clinical_assistant"
+      ],
+      "parameters": [],
+      "body": null
+    },
+    {
+      "id": "POST /api/v1/staff/kiosks/{kiosk_code}/reset",
+      "method": "POST",
+      "path": "/api/v1/staff/kiosks/{kiosk_code}/reset",
+      "title": "Administrative Kiosk Reset",
+      "group": "unclassified",
+      "roles": [],
+      "parameters": [
+        {
+          "name": "kiosk_code",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Kiosk Code"
+          }
+        }
+      ],
+      "body": null
+    },
+    {
+      "id": "GET /api/v1/staff/notifications",
+      "method": "GET",
+      "path": "/api/v1/staff/notifications",
+      "title": "Staff Notifications",
+      "group": "notifications",
+      "roles": [],
+      "parameters": [],
+      "body": null
+    },
+    {
+      "id": "POST /api/v1/staff/notifications/{notification_id}/ack",
+      "method": "POST",
+      "path": "/api/v1/staff/notifications/{notification_id}/ack",
+      "title": "Acknowledge Notification",
+      "group": "notifications",
+      "roles": [],
+      "parameters": [
+        {
+          "name": "notification_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Notification Id"
+          }
+        }
+      ],
+      "body": null
+    },
+    {
+      "id": "GET /api/v1/staff/operations",
+      "method": "GET",
+      "path": "/api/v1/staff/operations",
+      "title": "Operations",
+      "group": "operations",
+      "roles": [
+        "admin",
+        "receptionist"
+      ],
+      "parameters": [],
+      "body": null
+    },
+    {
+      "id": "GET /api/v1/staff/visits/{visit_code}",
+      "method": "GET",
+      "path": "/api/v1/staff/visits/{visit_code}",
+      "title": "Clinical Visit Details",
+      "group": "patient_details",
+      "roles": [
+        "clinical_assistant",
+        "doctor"
+      ],
+      "parameters": [
+        {
+          "name": "visit_code",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Visit Code"
+          }
+        }
+      ],
+      "body": null
+    },
+    {
+      "id": "reception-departments",
+      "title": "Hospital Departments",
+      "method": "GET",
+      "path": "/api/v1/scheduling/reception/departments",
+      "group": "other",
+      "roles": [
+        "receptionist"
+      ],
+      "parameters": []
+    },
+    {
+      "id": "reception-appointments",
+      "title": "Confirmed Appointments",
+      "method": "GET",
+      "path": "/api/v1/scheduling/reception/appointments",
+      "group": "appointment",
+      "roles": [
+        "receptionist"
+      ],
+      "parameters": []
+    },
+    {
+      "id": "GET /api/v1/scheduling/reception/departments/{department_id}/queue",
+      "method": "GET",
+      "path": "/api/v1/scheduling/reception/departments/{department_id}/queue",
+      "title": "Department Waiting Queue",
+      "group": "queue",
+      "roles": [
+        "receptionist"
+      ],
+      "parameters": [
+        {
+          "name": "department_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Department Id"
+          }
+        }
+      ],
+      "body": null
+    }
+  ],
+  "schemas": {
+    "CalendarBlock": {
+      "properties": {
+        "starts_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Starts At"
+        },
+        "ends_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Ends At"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "surgery",
+            "ward_round",
+            "meeting",
+            "leave",
+            "break",
+            "other"
+          ],
+          "title": "Kind"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "starts_at",
+        "ends_at",
+        "kind"
+      ],
+      "title": "CalendarBlock"
+    },
+    "CancelRequest": {
+      "properties": {
+        "reason": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Reason"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "reason"
+      ],
+      "title": "CancelRequest"
+    },
+    "ClinicalDecision": {
+      "properties": {
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "appointment",
+            "urgent_handoff"
+          ],
+          "title": "Disposition"
+        },
+        "priority": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Priority"
+        },
+        "department_id": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "exclusiveMinimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Department Id"
+        },
+        "review_notes": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Review Notes"
+        },
+        "human_reviewed": {
+          "type": "boolean",
+          "const": true,
+          "title": "Human Reviewed"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "disposition",
+        "priority",
+        "review_notes",
+        "human_reviewed"
+      ],
+      "title": "ClinicalDecision"
+    },
+    "ConfirmIntakeRequest": {
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Version"
+        },
+        "confirmed": {
+          "type": "boolean",
+          "const": true,
+          "title": "Confirmed"
+        },
+        "complaint": {
+          "type": "string",
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Complaint"
+        },
+        "symptom_duration": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Symptom Duration"
+        },
+        "medical_history": {
+          "$ref": "#/components/schemas/MedicalCategory"
+        },
+        "medications": {
+          "$ref": "#/components/schemas/MedicalCategory"
+        },
+        "allergies": {
+          "$ref": "#/components/schemas/MedicalCategory"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "version",
+        "confirmed",
+        "complaint",
+        "medical_history",
+        "medications",
+        "allergies"
+      ],
+      "title": "ConfirmIntakeRequest"
+    },
+    "ConsultationDecision": {
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "rejected"
+          ],
+          "title": "Decision"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Notes"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "decision",
+        "notes"
+      ],
+      "title": "ConsultationDecision"
+    },
+    "ConsultationStart": {
+      "properties": {
+        "doctor_id": {
+          "type": "integer",
+          "exclusiveMinimum": 0.0,
+          "title": "Doctor Id"
+        },
+        "earliest_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Earliest At"
+        },
+        "latest_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Latest At"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "doctor_id"
+      ],
+      "title": "ConsultationStart"
+    },
+    "HTTPValidationError": {
+      "properties": {
+        "detail": {
+          "items": {
+            "$ref": "#/components/schemas/ValidationError"
+          },
+          "type": "array",
+          "title": "Detail"
+        }
+      },
+      "type": "object",
+      "title": "HTTPValidationError"
+    },
+    "IntakeMessageRequest": {
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Version"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Message"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "version",
+        "message"
+      ],
+      "title": "IntakeMessageRequest"
+    },
+    "KioskLogin": {
+      "properties": {
+        "kiosk_code": {
+          "type": "string",
+          "maxLength": 30,
+          "minLength": 1,
+          "title": "Kiosk Code"
+        },
+        "password": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "format": "password",
+          "title": "Password",
+          "writeOnly": true
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "kiosk_code",
+        "password"
+      ],
+      "title": "KioskLogin"
+    },
+    "MedicalCategory": {
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "none_reported",
+            "present",
+            "requires_clarification"
+          ],
+          "title": "Status"
+        },
+        "items": {
+          "items": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "type": "array",
+          "maxItems": 20,
+          "title": "Items"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "title": "MedicalCategory"
+    },
+    "PatientDecision": {
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "rejected"
+          ],
+          "title": "Decision"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Notes"
+        },
+        "earliest_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Earliest At"
+        },
+        "time_preference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Time Preference"
+        },
+        "patient_contact_confirmed": {
+          "type": "boolean",
+          "const": true,
+          "title": "Patient Contact Confirmed"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "decision",
+        "notes",
+        "patient_contact_confirmed"
+      ],
+      "title": "PatientDecision"
+    },
+    "PreferenceUpdate": {
+      "properties": {
+        "preferred_start_minute": {
+          "type": "integer",
+          "exclusiveMaximum": 1440.0,
+          "minimum": 0.0,
+          "title": "Preferred Start Minute"
+        },
+        "preferred_end_minute": {
+          "type": "integer",
+          "maximum": 1440.0,
+          "exclusiveMinimum": 0.0,
+          "title": "Preferred End Minute"
+        },
+        "max_daily": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 1.0,
+          "title": "Max Daily"
+        },
+        "buffer_minutes": {
+          "type": "integer",
+          "maximum": 60.0,
+          "minimum": 0.0,
+          "title": "Buffer Minutes"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "preferred_start_minute",
+        "preferred_end_minute",
+        "max_daily",
+        "buffer_minutes"
+      ],
+      "title": "PreferenceUpdate"
+    },
+    "ProposalDecision": {
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "rejected"
+          ],
+          "title": "Decision"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Notes"
+        },
+        "earliest_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Earliest At"
+        },
+        "time_preference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Time Preference"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "decision",
+        "notes"
+      ],
+      "title": "ProposalDecision"
+    },
+    "RefreshRequest": {
+      "properties": {
+        "refresh_token": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 32,
+          "format": "password",
+          "title": "Refresh Token",
+          "writeOnly": true
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "refresh_token"
+      ],
+      "title": "RefreshRequest"
+    },
+    "StaffLogin": {
+      "properties": {
+        "username": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Username"
+        },
+        "password": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "format": "password",
+          "title": "Password",
+          "writeOnly": true
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "username",
+        "password"
+      ],
+      "title": "StaffLogin"
+    },
+    "StartIntakeRequest": {
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "new",
+            "returning"
+          ],
+          "title": "Mode"
+        },
+        "synthetic": {
+          "type": "boolean",
+          "const": true,
+          "title": "Synthetic"
+        },
+        "patient_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 30
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Patient Code"
+        },
+        "date_of_birth": {
+          "type": "string",
+          "format": "date",
+          "title": "Date Of Birth"
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "ta"
+          ],
+          "title": "Language"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "mode",
+        "synthetic",
+        "date_of_birth"
+      ],
+      "title": "StartIntakeRequest"
+    },
+    "ValidationError": {
+      "properties": {
+        "loc": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "type": "array",
+          "title": "Location"
+        },
+        "msg": {
+          "type": "string",
+          "title": "Message"
+        },
+        "type": {
+          "type": "string",
+          "title": "Error Type"
+        },
+        "input": {
+          "title": "Input"
+        },
+        "ctx": {
+          "type": "object",
+          "title": "Context"
+        }
+      },
+      "type": "object",
+      "required": [
+        "loc",
+        "msg",
+        "type"
+      ],
+      "title": "ValidationError"
+    }
+  }
+}

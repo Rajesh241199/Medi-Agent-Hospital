@@ -1,0 +1,137 @@
+# Environment configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Testing and code quality
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Local data and generated files
+data/*
+outputs/
+uploads/
+backups/
+
+# AI model files
+*.onnx
+*.gguf
+*.safetensors
+*.pt
+*.bin
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Credentials and certificates
+*.pem
+*.key
+*.pfx
+backend/.hospital-jwt-key
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+credentials.json
+secrets.json
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Frontend
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Database files and dumps
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+database_dumps/
+postgres_data/
+pgdata/
+
+# Patient data and local runtime files
+patient_data/
+uploads/
+logs/
+*.log
+
+# AI models
+models/*.gguf
+*.safetensors
+*.gguf
+ollama_models/
+
+# Local backups
+backups/
+integration-backups/
+*-integration-backups/
+*.bak
+*.zip
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+
+# Local integration diagnostics
+typescript-errors.txt
+scheduling_recovery_full.txt
+.integration-backups/
+
+*_diagnostic.txt
