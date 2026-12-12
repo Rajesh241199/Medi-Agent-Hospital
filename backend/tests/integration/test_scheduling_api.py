@@ -2773,3 +2773,44 @@ def test_postgresql_slot_lock_contention():
                     if transaction.is_active:
 
                         transaction.rollback()
+
+def test_doctor_agenda_and_assistant_rescheduling(environment):
+    case = create_case(environment)
+    original_id = book_case(environment, case)["appointment_id"]
+
+    doctor_headers = auth(environment, "doctor01")
+    other_doctor_headers = auth(environment, "doctor03")
+    path = f"{API}/calendar/me/appointments/{original_id}/reschedule"
+
+    schedule = request(environment, "GET", f"{API}/calendar/me", headers=doctor_headers)
+    assert schedule["timezone"] == "Asia/Kolkata"
+    assert any(row["id"] == original_id for row in schedule["appointments"])
+    other = request(environment, "GET", f"{API}/calendar/me", headers=other_doctor_headers)
+    assert all(row["id"] != original_id for row in other["appointments"])
+    slot = next(item for item in schedule["slots"] if item["status"] == "available")
+    payload = {"slot_id": slot["id"]}
+
+    request(environment, "POST", path, expected=404, headers=other_doctor_headers, json=payload)
+    request(
+        environment, "POST", path, expected=403,
+        headers=auth(environment, "demo_receptionist"), json=payload,
+    )
+
+    pending = request(
+        environment, "POST", path, expected=201,
+        headers=doctor_headers, json=payload,
+    )
+    assert pending["status"] == "awaiting_slot_approval"
+    assert pending["starts_at"] == slot["starts_at"]
+    assert snapshot(environment, case["case_id"])["appointment_id"] == original_id
+
+    confirm_patient(environment, case, expected=409)
+    assert snapshot(environment, case["case_id"])["appointment_id"] == original_id
+
+    approved = decide_proposal(environment, case)
+    assert approved["consultation"]["state"] == "awaiting_patient_confirmation"
+    assert approved["appointment_id"] == original_id
+
+    replacement = confirm_patient(environment, case)
+    assert replacement["appointment_id"] != original_id
+    assert replacement["consultation"]["state"] == "appointment_confirmed"

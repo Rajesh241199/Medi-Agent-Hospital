@@ -41,6 +41,7 @@ from app.schemas.scheduling import (
     ClinicalDecision,
     CancelRequest,
     ConsultationStart,
+    DoctorRescheduleRequest,
     ConsultationDecision,
     ProposalDecision,
     PatientDecision,
@@ -1121,10 +1122,39 @@ def calendar(
             )
         ).all()
 
+        today = now.astimezone(n.LOCAL_TZ).date()
+        start_of_today = now.astimezone(n.LOCAL_TZ).replace(
+            hour=0, minute=0, second=0, microsecond=0
+        )
+        agenda = db.execute(
+            select(svc.Appointment, AppointmentSlot)
+            .join(AppointmentSlot, AppointmentSlot.id == svc.Appointment.slot_id)
+            .join(PatientVisit, PatientVisit.id == svc.Appointment.visit_id)
+            .join(Patient, Patient.id == PatientVisit.patient_id)
+            .where(
+                AppointmentSlot.doctor_id == doctor.id,
+                AppointmentSlot.starts_at >= start_of_today,
+                AppointmentSlot.starts_at < end,
+                Patient.is_synthetic.is_(True),
+                svc.Appointment.status.in_(("booked", "checked_in", "completed", "no_show")),
+            )
+            .order_by(AppointmentSlot.starts_at, svc.Appointment.id)
+        ).all()
+
         return {
             "doctor_id": doctor.id,
 
             "timezone": "Asia/Kolkata",
+            "today": today.isoformat(),
+            "appointments": [
+                {
+                    "id": appointment.id,
+                    "starts_at": slot.starts_at,
+                    "ends_at": slot.ends_at,
+                    "status": appointment.status,
+                }
+                for appointment, slot in agenda
+            ],
 
             "slots": [
                 {
@@ -1194,6 +1224,78 @@ def calendar(
                     "buffer_minutes": 0,
                 }
             ),
+        }
+
+
+@router.post("/calendar/me/appointments/{appointment_id}/reschedule", status_code=201)
+def request_doctor_reschedule(
+    appointment_id: int,
+    payload: DoctorRescheduleRequest,
+    token: str = Depends(get_token),
+    db: Session = Depends(get_db),
+):
+    """Ask the existing scheduling graph to propose a specific replacement slot."""
+    with svc.transaction(db):
+        actor = staff(db, token, "doctor")
+        match = db.execute(
+            select(svc.SchedulingCase.id, AppointmentSlot.doctor_id)
+            .join(svc.Appointment, svc.Appointment.id == svc.SchedulingCase.current_appointment_id)
+            .join(AppointmentSlot, AppointmentSlot.id == svc.Appointment.slot_id)
+            .join(Doctor, Doctor.id == AppointmentSlot.doctor_id)
+            .where(
+                svc.Appointment.id == appointment_id,
+                Doctor.user_id == actor.user_id,
+            )
+        ).one_or_none()
+        if match is None:
+            raise svc.not_found()
+
+        case = svc.get_case(db, match[0])
+        doctor = n.doctor_lock(db, match[1], actor)
+        if case.state != "booked" or case.current_appointment_id != appointment_id:
+            raise svc.conflict("This appointment is no longer the current booking.")
+
+        slot = db.get(AppointmentSlot, payload.slot_id)
+        now = n.utc_now()
+        if (
+            slot is None
+            or slot.doctor_id != doctor.id
+            or slot.ends_at > now + n.HORIZON
+            or not n.calendar_allows(db, doctor, slot, old_id=appointment_id, now=now)
+        ):
+            raise svc.conflict("That time is not available. Choose another slot.")
+
+        consultation = n.start(
+            db,
+            actor,
+            case,
+            ConsultationStart(
+                doctor_id=doctor.id,
+                earliest_at=slot.starts_at,
+                latest_at=slot.ends_at,
+            ),
+        )
+        # The signed-in doctor explicitly started this request. Treat that as
+        # case acceptance, but keep the separate slot and patient approvals.
+        run_event(
+            db, actor, case, consultation, None, "doctor_case",
+            ConsultationDecision(decision="accepted", notes="Doctor requested this timing change."),
+        )
+        proposal = n.latest(db, consultation)
+        if (
+            proposal is None
+            or proposal.slot_id != slot.id
+            or consultation.state != "awaiting_slot_approval"
+        ):
+            # The transaction rolls back rather than offering another time.
+            raise svc.conflict("That exact time is no longer available.")
+        return {
+            "appointment_id": appointment_id,
+            "consultation_id": consultation.id,
+            "proposal_id": proposal.id,
+            "starts_at": slot.starts_at,
+            "ends_at": slot.ends_at,
+            "status": consultation.state,
         }
 
 

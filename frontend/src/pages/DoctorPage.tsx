@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { useHospitalData } from '../hooks/useHospitalData'
+import { DoctorScheduleAssistant } from '../components/DoctorScheduleAssistant'
 
 import {
   parsePatientDetail,
@@ -52,7 +53,6 @@ import {
 import {
   SchedulingReadPanel,
   SchedulingRecordCards,
-  DoctorCalendar,
 } from '../components/StaffScheduling'
 
 import './HospitalDashboards.css'
@@ -709,12 +709,6 @@ export default function DoctorPage() {
     ],
   )
 
-  const calendarOperations = schedulingReads(
-    contract,
-    'doctor',
-    ['calendar'],
-  )
-
   function refreshAll() {
     setRevision(value => value + 1)
   }
@@ -730,6 +724,8 @@ export default function DoctorPage() {
       />
 
       <ErrorNotice message={error} />
+
+      <DoctorScheduleAssistant onRequested={refreshAll} />
 
       <div className="hospital-stage-grid">
         {[
@@ -799,42 +795,6 @@ export default function DoctorPage() {
               onSuccess={refreshAll}
               onContext={setContext}
             />
-          )}
-        </SchedulingReadPanel>
-      ))}
-
-      <section className="staff-section-heading">
-        <h2>Doctor calendar</h2>
-
-        <p>
-          Calendar events and availability are
-          retrieved from authorized backend operations.
-        </p>
-      </section>
-
-      {contract &&
-        calendarOperations.length === 0 && (
-          <div className="hospital-notice">
-            A dedicated doctor calendar read operation
-            is not exposed in the installed contract.
-
-            The scheduling agent may still use internal
-            calendar availability when proposing
-            appointments. Full calendar display requires
-            a supported doctor-authorized read endpoint.
-          </div>
-        )}
-
-      {contract && calendarOperations.map(operation => (
-        <SchedulingReadPanel
-          key={`${operation.id}-${revision}`}
-          title={operation.title}
-          contract={contract}
-          operation={operation}
-          context={context}
-        >
-          {({ data }) => (
-            <DoctorCalendar data={data} />
           )}
         </SchedulingReadPanel>
       ))}

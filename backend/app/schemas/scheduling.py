@@ -89,6 +89,11 @@ class CancelRequest(StrictRequest):
     )
 
 
+class DoctorRescheduleRequest(StrictRequest):
+
+    slot_id: int = Field(gt=0)
+
+
 class ConsultationStart(StrictRequest):
 
     doctor_id: int = Field(gt=0)

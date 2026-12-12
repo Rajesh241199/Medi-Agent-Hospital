@@ -1,3 +1,4 @@
+import { KioskDemoAssistant } from '../components/KioskDemoAssistant'
 import {
   useEffect,
   useMemo,
@@ -1296,6 +1297,13 @@ export default function PatientKioskPage() {
 
           </div>
 
+
+          <KioskDemoAssistant
+            key={session.session_code}
+            session={session}
+            disabled={busy || uncertain}
+            onTranscript={text => setMessage(previous => previous ? (previous + ' ' + text).slice(0, 1000) : text)}
+          />
 
           <form
             className="kiosk-composer"

@@ -13,6 +13,7 @@ Phase 7: LangGraph Human-in-the-Loop Orchestration
 from fastapi import FastAPI
 
 from app import main_phase2
+from app.api.demo_assistant import router as demo_assistant_router
 
 from app.api.hospital import (
     router as hospital_router,
@@ -38,6 +39,8 @@ def register_hospital_routes(
     application.include_router(
         scheduling_router
     )
+
+    application.include_router(demo_assistant_router)
 
     return application
 

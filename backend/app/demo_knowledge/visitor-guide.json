@@ -1,0 +1,5 @@
+[
+  {"topic":"Reception check-in","keywords":["check in","reception","arrival","registration desk"],"text":"For the synthetic outpatient demo, check in at the Reception desk and show your demo appointment code."},
+  {"topic":"Appointment confirmation","keywords":["confirm","confirmation","booking status","booked"],"text":"A proposed slot is not a confirmed booking. Staff record patient confirmation after the doctor approves the slot."},
+  {"topic":"Demo opening hours","keywords":["opening hours","opens","opening time","closing time"],"text":"The fictional outpatient reception operates from 9:00 a.m. to 5:00 p.m. IST on demo weekdays."}
+]
