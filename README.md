@@ -31,6 +31,28 @@ MediAgent takes an intake from the patient kiosk through clinical review, specia
 
 The agent collects intake information, suggests a specialty for staff review, and checks calendar availability to propose a time. Staff retain control of clinical routing and approvals. A consultation can be accepted without approving a time, and an approved time is not booked until staff record the patient's confirmation.
 
+
+## How the agentic workflow works
+
+MediAgent does more than answer questions. It uses **LangGraph to coordinate a multi-step workflow** that reads current case and calendar data, proposes an action, waits for human decisions, and updates the booking only when the required conditions are met.
+
+| Stage | What the AI or workflow does | What controls the outcome |
+| --- | --- | --- |
+| **Understand the intake** | Converts speech to editable text and collects information for staff review. | The patient checks the transcript and submits it. |
+| **Suggest a specialty** | Uses a local model to recommend a department for the reported concern. | A clinical assistant reviews the intake and authorizes the referral. The recommendation is not a diagnosis. |
+| **Find an eligible slot** | After the doctor accepts the consultation, the scheduling workflow checks PostgreSQL for eligible times and proposes a specific slot. | Calendar rules exclude blocked, past, or conflicting slots. If no eligible slot exists, the case is flagged for staff intervention. |
+| **Wait for approval** | Tracks the case through separate consultation, time-approval, and patient-confirmation stages. Each authorized action resumes the workflow from the stored case state. | The doctor approves the exact time. The clinical assistant records the patient's confirmation. Neither step can substitute for the other. |
+| **Book or reschedule** | Rechecks availability before saving the booking. A timing-change request creates a replacement proposal without immediately moving the current appointment. | The original booking remains active until the replacement is confirmed. Doctor and Reception views then reflect the updated booking. |
+
+### Example: A doctor requests a timing change
+
+> Move appointment #42 to 2027-01-05 11:30 AM
+
+The scheduling assistant resolves the appointment and requested time, checks the doctor's calendar, and previews the change. Submitting the request creates a new proposal. It does **not** move the existing booking. The workflow applies the change only after doctor approval, recorded patient confirmation, and a final availability check.
+
+**Design principle: AI proposes, people approve, and the backend enforces the rules.** Local language models support intake and specialty suggestions. Scheduling rules and role checks control what can actually be booked.
+
+
 ## Benefits for hospital teams
 
 | Benefit | What it means in practice |
